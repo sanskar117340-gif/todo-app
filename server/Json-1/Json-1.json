@@ -1,0 +1,93 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Json",
+    "version": "1.0.0",
+    "description": ""
+  },
+  "servers": [
+    {
+      "url": ""
+    },
+    {
+      "url": "http://localhost:3000"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "GET all",
+        "responses": {},
+        "tags": [
+          "taskapi"
+        ]
+      }
+    },
+    "/api/tasks/6b1a43e581628ff72b9d66a2": {
+      "put": {
+        "summary": "Update",
+        "responses": {},
+        "tags": [
+          "taskapi"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "isCompleted": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "example": {
+                "title": "Travelling",
+                "isCompleted": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tasks": {
+      "post": {
+        "summary": "post",
+        "responses": {},
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "isCompleted": {
+                    "type": "boolean"
+                  },
+                  "dueDate": {
+                    "type": "string",
+                    "format": "date"
+                  }
+                }
+              },
+              "example": {
+                "title": "social media",
+                "description": "is government spying on us",
+                "isCompleted": false,
+                "dueDate": "2026-12-15"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
